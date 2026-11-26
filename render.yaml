@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: day14-agent
+    runtime: docker
+    rootDir: 06-lab-complete
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: ENVIRONMENT
+        value: production
+      - key: AGENT_API_KEY
+        generateValue: true
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "10"
+      - key: DAILY_BUDGET_USD
+        value: "1.0"
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: day14-redis
+          property: connectionString
+
+  - type: keyvalue
+    name: day14-redis
+    plan: free
+    region: singapore
+    ipAllowList: []
