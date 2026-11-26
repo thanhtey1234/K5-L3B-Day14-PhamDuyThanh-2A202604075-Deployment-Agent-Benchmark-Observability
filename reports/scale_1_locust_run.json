@@ -1,0 +1,11 @@
+{
+  "replicas": 1,
+  "users": 30,
+  "spawn_rate_per_s": 5,
+  "duration_s": 30,
+  "host": "http://nginx",
+  "api_key": "compose lab default, value omitted",
+  "locust_csv": "benchmark-results/scale_1_stats.csv",
+  "locust_process_exit_code": 1,
+  "finished_at": "2026-11-26T23:41:22.7186063+07:00"
+}

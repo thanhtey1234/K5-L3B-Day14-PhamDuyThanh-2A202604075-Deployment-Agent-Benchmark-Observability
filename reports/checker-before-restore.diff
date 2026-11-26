@@ -1,0 +1,64 @@
+diff --git a/06-lab-complete/check_production_ready.py b/06-lab-complete/check_production_ready.py
+index 24d7f90..6038daa 100644
+--- a/06-lab-complete/check_production_ready.py
++++ b/06-lab-complete/check_production_ready.py
+@@ -760,7 +760,7 @@ def runtime_checks(base: str, args):
+ # ─────────────────────────────────────────────────────────
+ # 3. Docker — build image, đo kích thước, chạy container
+ # ─────────────────────────────────────────────────────────
+-def docker_checks(base: str):
++def docker_checks(base: str, docker_network: str | None = None):
+     ok, note = _docker_ready()
+     names = DOCKER_CHECKS
+     if not ok:
+@@ -790,10 +790,20 @@ def docker_checks(base: str):
+         record(1, names[1][1], False, f"không đọc được kích thước: {r.stderr.strip()[:100]}")
+
+     container = f"prod-check-{secrets.token_hex(4)}"
+-    port = _free_port()
+-    r = _run(["docker", "run", "-d", "--name", container, "-p", f"127.0.0.1:{port}:8000",
+-              "-e", "PORT=8000", "-e", "ENVIRONMENT=staging",
+-              "-e", f"AGENT_API_KEY=check-{secrets.token_hex(8)}", tag], timeout=60)
++    run_cmd = ["docker", "run", "-d", "--name", container]
++    if docker_network:
++        # A checker running in a container cannot reach a sibling's published
++        # port via its own 127.0.0.1. Join the same Docker network and address
++        # the temporary container by its network alias instead.
++        run_cmd += ["--network", docker_network, "--network-alias", container]
++        health_url = f"http://{container}:8000"
++    else:
++        port = _free_port()
++        run_cmd += ["-p", f"127.0.0.1:{port}:8000"]
++        health_url = f"http://127.0.0.1:{port}"
++    run_cmd += ["-e", "PORT=8000", "-e", "ENVIRONMENT=staging",
++                "-e", f"AGENT_API_KEY=check-{secrets.token_hex(8)}", tag]
++    r = _run(run_cmd, timeout=60)
+     if r.returncode != 0:
+         record(1, names[2][1], False, _last_lines(r.stderr, 3))
+         record(11, names[3][1], False, "container không chạy được")
+@@ -802,7 +812,7 @@ def docker_checks(base: str):
+
+     healthy, deadline = False, time.time() + 45
+     while time.time() < deadline:
+-        if _http("GET", f"http://127.0.0.1:{port}/health", timeout=2)[0] == 200:
++        if _http("GET", health_url + "/health", timeout=2)[0] == 200:
+             healthy = True
+             break
+         state = _run(["docker", "inspect", "-f", "{{.State.Running}}", container], timeout=10)
+@@ -894,6 +904,7 @@ def main():
+     parser.add_argument("--workers", type=int, default=2,
+                         help="Số uvicorn worker khi chạy thử (mặc định 2, giống Dockerfile)")
+     parser.add_argument("--redis-url", help="Redis dùng cho bài test stateless")
++    parser.add_argument("--docker-network", help="Docker network để kiểm tra container khi checker chạy trong Docker")
+     parser.add_argument("--public-url", help="URL đã deploy, vd https://your-app.railway.app")
+     args = parser.parse_args()
+
+@@ -908,7 +919,7 @@ def main():
+         if args.skip_docker:
+             record_missing(DOCKER_CHECKS, None, "chưa chạy (--skip-docker)")
+         else:
+-            docker_checks(base)
++            docker_checks(base, args.docker_network)
+     if args.public_url:
+         public_url_check(args.public_url)
+     ready = report(args)

@@ -1,0 +1,7 @@
+{
+  "archived_at": "2026-11-26T23:34:45.3318876+07:00",
+  "checker_sha256_before_restore": "27789E20FD11D7A18B9A04D63EFB3295E4F5188C7165E072A50F67E5C8B9B9E3",
+  "diff": "reports/checker-before-restore.diff",
+  "old_output": "reports/production-readiness-before-restore.txt",
+  "note": "Historical run used a modified checker; not the official restored-checker result."
+}

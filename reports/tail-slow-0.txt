@@ -1,0 +1,17 @@
+
+════════════════════════════════════════════════════════
+  LOAD TEST REPORT — http://nginx
+════════════════════════════════════════════════════════
+  Requests     : 300  (concurrency=20)
+  Duration     : 2.97 s
+  Throughput   : 100.84 req/s
+  Error rate   : 0.00%   {'200': 300}
+  Total cost   : $0.010243
+  Latency (ms) : min=151.1  avg=191.7  max=238.8
+                 p50=192.4  p90=215.4  p95=217.9  p99=228.9
+────────────────────────────────────────────────────────
+  SLO p95 ≤ 500ms        : ✅ PASS
+  SLO error rate ≤ 2.0%  : ✅ PASS
+════════════════════════════════════════════════════════
+
+💾 Đã lưu report: /workspace/reports/tail_slow_0.json

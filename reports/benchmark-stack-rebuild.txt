@@ -1,0 +1,82 @@
+ Image day14-benchmark-agent Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 751B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.47kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 156B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [builder 1/4] FROM docker.io/library/python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
+#6 resolve docker.io/library/python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c
+#6 resolve docker.io/library/python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c 0.0s done
+#6 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 289B done
+#5 DONE 0.0s
+
+#7 [builder 4/4] RUN pip install --no-cache-dir --user -r requirements.txt
+#7 CACHED
+
+#8 [runtime 4/7] COPY --from=builder /root/.local /home/agent/.local
+#8 CACHED
+
+#9 [runtime 2/7] RUN groupadd -r agent && useradd -r -g agent -d /app agent
+#9 CACHED
+
+#10 [runtime 3/7] WORKDIR /app
+#10 CACHED
+
+#11 [runtime 5/7] COPY app/ ./app/
+#11 CACHED
+
+#12 [builder 3/4] COPY requirements.txt .
+#12 CACHED
+
+#13 [runtime 6/7] COPY utils/ ./utils/
+#13 CACHED
+
+#14 [builder 2/4] WORKDIR /build
+#14 CACHED
+
+#15 [runtime 7/7] RUN chown -R agent:agent /app
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:ff11eb45f0ee2c3d30736e085101de0280848635d368cc0b23d3ec55e4ad05d2 0.0s done
+#16 exporting config sha256:f30656bee3e8678c38f74ddccd3076f26f2d696d3fbd3c10d19e6ac4f5936832 0.0s done
+#16 exporting attestation manifest sha256:a0be3539123ad7f7087a552ba095f73a4f16587c6c4cf569de142da347800369
+#16 exporting attestation manifest sha256:a0be3539123ad7f7087a552ba095f73a4f16587c6c4cf569de142da347800369 0.0s done
+#16 exporting manifest list sha256:ec193b711681722454b12fae63bad2d6faf7b681593b4b0ec031c01c0b3ab46a 0.0s done
+#16 naming to docker.io/library/day14-benchmark-agent:latest done
+#16 unpacking to docker.io/library/day14-benchmark-agent:latest done
+#16 DONE 0.1s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image day14-benchmark-agent Built
+ Container day14-benchmark-locust-1 Running
+ Container day14-benchmark-nginx-1 Running
+ Container day14-benchmark-prometheus-1 Running
+ Container day14-benchmark-grafana-1 Running
+ Container day14-benchmark-jaeger-1 Running
+ Container day14-benchmark-agent-1 Recreate
+ Container day14-benchmark-agent-2 Recreate
+ Container day14-benchmark-agent-2 Recreated
+ Container day14-benchmark-agent-1 Recreated
+ Container day14-benchmark-agent-1 Starting
+ Container day14-benchmark-agent-1 Started
+ Container day14-benchmark-agent-2 Starting
+ Container day14-benchmark-agent-2 Started

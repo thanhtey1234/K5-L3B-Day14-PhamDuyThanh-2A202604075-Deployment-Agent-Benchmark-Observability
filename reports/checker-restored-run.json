@@ -1,0 +1,10 @@
+{
+  "started_at": "2026-11-26T23:36:27.7883762+07:00",
+  "finished_at": "2026-11-26T23:37:02.5988433+07:00",
+  "exit_code": 0,
+  "checker_sha256": "73E4A70C13BA1127FFD7FAFE14D2B9F6CE6EC016DCCAFD8CA3D416CF8817268A",
+  "command": "python check_production_ready.py --redis-url redis://127.0.0.1:16379/0",
+  "runner": "day14-checker-runner",
+  "network": "host",
+  "output": "reports/production-readiness-restored.txt"
+}

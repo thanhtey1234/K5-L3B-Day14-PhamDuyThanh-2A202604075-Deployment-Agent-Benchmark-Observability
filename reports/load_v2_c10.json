@@ -1,0 +1,27 @@
+{
+  "target": "http://nginx",
+  "concurrency": 10,
+  "total_requests": 300,
+  "duration_s": 8.75,
+  "rps": 34.28,
+  "error_rate": 0.0067,
+  "status_codes": {
+    "200": 298,
+    "503": 2
+  },
+  "latency_ms": {
+    "min": 154.0,
+    "avg": 257.9,
+    "p50": 193.5,
+    "p90": 221.0,
+    "p95": 254.5,
+    "p99": 1702.7,
+    "max": 1717.3
+  },
+  "total_cost_usd": 0.010183,
+  "slo": {
+    "p95_ms": 500,
+    "error_rate": 0.02,
+    "passed": true
+  }
+}

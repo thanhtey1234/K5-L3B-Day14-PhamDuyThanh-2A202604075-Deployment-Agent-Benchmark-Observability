@@ -1,0 +1,49 @@
+
+🧪 Eval agent tại http://nginx
+
+  ✅ basic-01         score=1.00    182.8ms
+  ✅ docker-01        score=1.00    197.9ms
+  ✅ docker-02        score=1.00    217.4ms
+  ✅ probe-01         score=1.00    158.5ms
+  ✅ probe-02         score=1.00    217.8ms
+  ✅ reliability-01   score=1.00    170.7ms
+  ✅ config-01        score=1.00    217.5ms
+  ✅ security-01      score=1.00    206.2ms
+  ✅ security-02      score=1.00    188.8ms
+  ✅ scaling-01       score=1.00    164.0ms
+  ✅ scaling-02       score=1.00    167.1ms
+  ✅ scaling-03       score=1.00    202.6ms
+  ✅ bench-01         score=1.00    212.0ms
+  ✅ bench-02         score=1.00    213.8ms
+  ✅ obs-01           score=1.00    191.9ms
+  ✅ obs-02           score=1.00    212.6ms
+  ✅ obs-03           score=1.00    204.7ms
+  ✅ obs-04           score=1.00    182.5ms
+  ✅ obs-05           score=1.00    184.8ms
+  ✅ obs-06           score=1.00    213.9ms
+  ✅ slo-01           score=1.00    184.6ms
+  ✅ cost-01          score=1.00    223.9ms
+  ✅ cloud-01         score=1.00    171.6ms
+
+══════════════════════════════════════════════════════════
+  EVAL REPORT — agent v2
+══════════════════════════════════════════════════════════
+  Accuracy      : 100.0%  (23/23)
+  Errors        : 0
+  Latency (ms)  : p50=197.9  p95=217.8
+  Avg tokens    : 114.9
+  Total cost    : $0.000801   (cost / câu đúng: $0.00003482)
+  Theo category :
+    - benchmark      3/3  (100%)
+    - cost           1/1  (100%)
+    - deployment     3/3  (100%)
+    - docker         2/2  (100%)
+    - observability  6/6  (100%)
+    - reliability    3/3  (100%)
+    - scaling        3/3  (100%)
+    - security       2/2  (100%)
+──────────────────────────────────────────────────────────
+  Quality gate (accuracy ≥ 80%, không regression): ✅ PASS
+══════════════════════════════════════════════════════════
+
+💾 Đã lưu report: /workspace/reports/eval_v2_api.json

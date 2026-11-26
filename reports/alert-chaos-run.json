@@ -1,0 +1,12 @@
+{
+  "started_at": "2026-11-27T00:04:36.9420415+07:00",
+  "slow_rate": "0.50",
+  "error_rate": "0.25",
+  "base_latency_ms": 120,
+  "slow_extra_ms": 1500,
+  "users": 50,
+  "spawn_rate_per_s": 10,
+  "duration_s": 180,
+  "reason": "temporary local fault injection to verify Prometheus alert rules",
+  "restoration": "Compose default environment will be recreated after run"
+}

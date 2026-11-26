@@ -1,0 +1,14 @@
+Pre-submission verification — 2026-11-26
+
+- Restored checker 06-lab-complete/check_production_ready.py matches HEAD exactly: PASS.
+- Restored checker runtime output: reports/production-readiness-restored.txt — PASS 12/12, 43/43 checks.
+- Checker pre-restore diff and old output preserved as reports/checker-before-restore.diff and reports/production-readiness-before-restore.txt; the old run was made with the modified checker.
+- `git diff --check`: PASS (Git may print LF-to-CRLF working-tree warnings).
+- No non-example .env file is tracked; no exact .env path found in commit history; local .env is ignored by .gitignore.
+- High-confidence common API-token pattern scan over current non-ignored repo files and Git history: no matches. This is a pattern scan, not a substitute for rotating credentials if a real token was ever committed.
+- Required JSON aliases under reports/ are byte-for-byte copies of the measured source files: PASS.
+- Root Locust CSV v2 final row: 570 total requests, 524 POST /ask, 46 GET /health, 5 failures; used as sole source for report figures.
+- Root Locust scaling CSVs are separate authenticated runs: 1 replica (564 requests, 8 failures); 3 replicas (548 requests, 4 failures).
+- k5-day14-final agent and Redis are healthy; benchmark stack restored to 2 healthy agent replicas.
+- Public cloud deployment has not been run. Screenshots are not fabricated; capture the required seven from real Render/Railway and local observability pages.
+- Local observability evidence: two Prometheus alerts were triggered and screenshots captured; trace IDs were matched to app JSON logs. The Render/Railway deployment screenshots still require the user's authenticated platform account.

@@ -1,0 +1,59 @@
+
+🧪 Eval agent tại http://nginx
+
+  ✅ basic-01         score=1.00    188.3ms
+  ✅ docker-01        score=1.00    172.5ms
+  ✅ docker-02        score=1.00    206.3ms
+  ✅ probe-01         score=1.00    169.7ms
+  ✅ probe-02         score=1.00    172.8ms
+  ✅ reliability-01   score=1.00    164.2ms
+  ✅ config-01        score=1.00    178.1ms
+  ✅ security-01      score=1.00    193.9ms
+  ✅ security-02      score=1.00    199.7ms
+  ✅ scaling-01       score=1.00    167.8ms
+  ✅ scaling-02       score=1.00    154.1ms
+  ✅ scaling-03       score=1.00    184.3ms
+  ✅ bench-01         score=1.00    172.9ms
+  ✅ bench-02         score=1.00    173.2ms
+  ✅ obs-01           score=1.00    170.0ms
+  ✅ obs-02           score=1.00   1702.4ms
+  ✅ obs-03           score=1.00    195.5ms
+  ✅ obs-04           score=1.00    165.2ms
+  ✅ obs-05           score=1.00    180.9ms
+  ✅ obs-06           score=1.00    201.0ms
+  ✅ slo-01           score=1.00    217.6ms
+  ✅ cost-01          score=1.00    177.7ms
+  ✅ cloud-01         score=1.00    162.4ms
+
+══════════════════════════════════════════════════════════
+  EVAL REPORT — agent v2
+══════════════════════════════════════════════════════════
+  Accuracy      : 100.0%  (23/23)
+  Errors        : 0
+  Latency (ms)  : p50=177.7  p95=216.5
+  Avg tokens    : 114.9
+  Total cost    : $0.000801   (cost / câu đúng: $0.00003482)
+  Theo category :
+    - benchmark      3/3  (100%)
+    - cost           1/1  (100%)
+    - deployment     3/3  (100%)
+    - docker         2/2  (100%)
+    - observability  6/6  (100%)
+    - reliability    3/3  (100%)
+    - scaling        3/3  (100%)
+    - security       2/2  (100%)
+
+  📊 So sánh với baseline (agent v1)
+  Chỉ số                    Baseline    Hiện tại        Thay đổi
+  Accuracy                      4.3%      100.0%    +95.7 điểm %
+  Latency p95 (ms)            1500.3       216.5         -1283.8
+  Avg tokens / câu              56.3       114.9           +58.6
+  Tổng cost (USD)           0.000393    0.000801       +0.000408
+
+  ✨ Câu được cải thiện : 22
+  ⚠️  Câu bị regression : 0
+──────────────────────────────────────────────────────────
+  Quality gate (accuracy ≥ 80%, không regression): ✅ PASS
+══════════════════════════════════════════════════════════
+
+💾 Đã lưu report: /workspace/reports/eval_v2_api_baseline.json

@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-11-26T23:43:57.4996567+07:00",
+  "canonical_evaluation": "reports/eval_v2_api.json",
+  "canonical_locust_final": "benchmark-results/v2_locust_final_stats.csv",
+  "submission_aliases": {
+    "load_v2_c1.json": "load_concurrency_1.json",
+    "load_v2_c10.json": "load_concurrency_10.json",
+    "load_v2_c50.json": "load_concurrency_50.json",
+    "load_v2_c100.json": "load_concurrency_100.json",
+    "load_v2_slow_0.json": "tail_slow_0.json",
+    "load_v2_slow_0.03.json": "tail_slow_003.json",
+    "load_v2_slow_0.1.json": "tail_slow_01.json",
+    "eval_v1.json": "eval_v1_api.json",
+    "eval_v2.json": "eval_v2_api.json",
+    "eval_v2_fixed.json": "eval_v2_api.json"
+  },
+  "scale_locust": [
+    "benchmark-results/scale_1_stats.csv",
+    "benchmark-results/scale_3_stats.csv"
+  ],
+  "note": "Aliases are exact copies of measured JSON. Scale CSVs are separate authenticated Locust runs at 1 and 3 agent replicas."
+}

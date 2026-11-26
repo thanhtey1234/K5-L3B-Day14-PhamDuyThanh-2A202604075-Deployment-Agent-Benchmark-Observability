@@ -1,0 +1,17 @@
+
+════════════════════════════════════════════════════════
+  LOAD TEST REPORT — http://nginx
+════════════════════════════════════════════════════════
+  Requests     : 300  (concurrency=50)
+  Duration     : 2.7 s
+  Throughput   : 111.32 req/s
+  Error rate   : 1.33%   {'503': 4, '200': 296}
+  Total cost   : $0.009909
+  Latency (ms) : min=153.9  avg=249.1  max=1709.7
+                 p50=197.9  p90=246.6  p95=262.6  p99=1706.4
+────────────────────────────────────────────────────────
+  SLO p95 ≤ 500ms        : ✅ PASS
+  SLO error rate ≤ 2.0%  : ✅ PASS
+════════════════════════════════════════════════════════
+
+💾 Đã lưu report: /workspace/reports/load_concurrency_50.json

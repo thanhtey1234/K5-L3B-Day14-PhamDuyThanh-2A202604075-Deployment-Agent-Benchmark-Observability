@@ -1,0 +1,67 @@
+{
+  "experiment": "Prometheus alert chaos verification",
+  "started_utc": "2026-11-26T17:04:52Z",
+  "mock_error_rate": 0.25,
+  "mock_slow_rate": 0.5,
+  "users": 50,
+  "spawn_rate_per_s": 10,
+  "requested_duration_s": 180,
+  "canonical_csv": "reports/alert-chaos_stats.csv",
+  "csv_metrics": {
+    "total_requests": 4452,
+    "ask_requests": 4015,
+    "health_requests": 437,
+    "ask_failures": 1016,
+    "ask_error_rate": 0.25305,
+    "aggregate_failures": 1016,
+    "aggregate_error_rate": 0.22822,
+    "ask_p95_ms": 1700,
+    "ask_max_ms": 1778.27,
+    "aggregate_rps": 24.895
+  },
+  "alerts": [
+    {
+      "name": "AgentHighErrorRate",
+      "threshold": "error fraction > 5% for 1m",
+      "pending_started_local": "2026-11-27T00:04:57.402+07:00",
+      "first_observed_firing_local": "2026-11-27T00:06:01.317+07:00",
+      "delay_seconds": 63.9,
+      "value_at_first_observation": 0.261538
+    },
+    {
+      "name": "AgentHighLatencyP95",
+      "threshold": "p95 > 1s for 2m",
+      "pending_started_local": "2026-11-27T00:04:57.402+07:00",
+      "first_observed_firing_local": "2026-11-27T00:07:01.481+07:00",
+      "delay_seconds": 124.1,
+      "value_at_first_observation": 1.933477,
+      "unit": "seconds"
+    }
+  ],
+  "screenshots": [
+    "screenshots/grafana-dashboard.png",
+    "screenshots/jaeger-slow-trace.png",
+    "screenshots/jaeger-error-trace.png",
+    "screenshots/prometheus-alert-firing.png"
+  ],
+  "traces": [
+    {
+      "type": "slow",
+      "trace_id": "78a7a91e698193ff2b2b26850f2fecd0",
+      "http_status": 200,
+      "json_log_match": true
+    },
+    {
+      "type": "error",
+      "trace_id": "0242c012052dfadf5fed11bffed99201",
+      "http_status": 503,
+      "json_log_match": true
+    }
+  ],
+  "restored_defaults": {
+    "MOCK_ERROR_RATE": 0.01,
+    "MOCK_SLOW_RATE": 0.03,
+    "agent_replicas": 2
+  },
+  "polling_interval_seconds": 10
+}

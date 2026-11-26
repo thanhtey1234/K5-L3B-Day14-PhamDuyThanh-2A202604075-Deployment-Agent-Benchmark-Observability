@@ -1,0 +1,15 @@
+prom_ready status=200 body=Prometheus Server is Ready.
+
+prom_targets status=200 body={"status":"success","data":{"activeTargets":[{"discoveredLabels":{"__address__":"172.19.0.6:8000","__always_scrape_classic_histograms__":"false","__convert_classic_histograms_to_nhcb__":"false","__met
+grafana_health status=200 body={
+  "database": "ok",
+  "version": "13.2.4",
+  "commit": "0e79aef9d91abf3bdadae9af15763029072fb45b"
+}
+jaeger_ui status=200 body=<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- prevent caching of this HTML by any server, G
+agent_metrics # HELP python_gc_objects_collected_total Objects collected during gc # TYPE python_gc_objects_collected_total counter python_gc_objects_collected_total{generation="0"} 30358.0 python_gc_objects_collected_total{generation="1"} 7855.0 python_gc_objects_collected_total{generation="2"} 974.0 # HELP pyth

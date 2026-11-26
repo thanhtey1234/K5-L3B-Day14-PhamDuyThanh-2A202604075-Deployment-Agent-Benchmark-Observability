@@ -1,0 +1,18 @@
+[
+  {
+    "type": "slow",
+    "http_status": 200,
+    "trace_id": "78a7a91e698193ff2b2b26850f2fecd0",
+    "json_log_match": true,
+    "container": "day14-benchmark-agent-2",
+    "requested_at": "2026-11-27T00:14:04.6542255+07:00"
+  },
+  {
+    "type": "error",
+    "http_status": 503,
+    "trace_id": "0242c012052dfadf5fed11bffed99201",
+    "json_log_match": true,
+    "container": "day14-benchmark-agent-1",
+    "requested_at": "2026-11-27T00:14:09.2170815+07:00"
+  }
+]
